@@ -527,7 +527,7 @@ h2 .info{margin-left:6px;vertical-align:.25em}
 .apertura .ap-foto img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}
 .apertura .ap-foto img.ok{opacity:1}
 .apertura .ap-foto figcaption{position:absolute;right:0;bottom:0;background:var(--fondo);color:var(--gris);font-size:.7rem;padding:2px 6px}
-.apertura .chip,.c-fila .chip{align-self:flex-start}
+.apertura .chip,.c-tarjeta .chip{align-self:flex-start}
 .apertura .ap-ante{margin:0;font-size:var(--t-xs);font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--gris)}
 .apertura h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(1.85rem,6vw,3rem);line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
 .apertura h1 a{color:var(--tinta);text-decoration:none}
@@ -541,26 +541,32 @@ h2 .info{margin-left:6px;vertical-align:.25em}
 .fila38 i.si{opacity:1;background:currentColor}
 .fila38 .f-i{color:var(--izq)}.fila38 .f-c{color:var(--tinta)}.fila38 .f-d{color:var(--der)}
 .fila38 .f-c i.si{background:repeating-linear-gradient(135deg,currentColor 0 1.5px,transparent 1.5px 4px)}
-.apertura .ctx,.c-fila .ctx{margin:0;font-size:var(--t-s);line-height:1.45;color:var(--gris)}
 .asi-ap h3{margin:8px 0 2px;font-family:var(--ui);font-size:var(--t-s);font-weight:700;color:var(--tinta)}
 .asi-ap .bloque{padding:10px 0}
 .asi-ap .bloque li a{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;font-size:1.05rem}
 .asi-ap .ver-todos{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--tinta)}
-.c-lista{display:flex;flex-direction:column}
-.c-fila{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;padding:16px 0;border-bottom:1px solid var(--linea)}
-.c-fila > div{display:flex;flex-direction:column;gap:6px;min-width:0}
-.c-fila h3{margin:0;font-family:var(--ui);font-weight:600;font-size:1.08rem;line-height:1.3}
-.c-fila h3 a{color:var(--tinta);text-decoration:none}
-.c-fila .m{margin:0;font-size:var(--t-xs);color:var(--gris)}
-.c-fila .mini-foto{position:relative;aspect-ratio:1;overflow:hidden;background:var(--linea)}
-.c-fila .mini-foto img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}
-.c-fila .mini-foto img.ok{opacity:1}
+/* Puntos ciegos en la portada (22/12): hasta cuatro, todos del mismo tamaño y sin foto */
+.c-lista{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:12px}
+.c-tarjeta{display:flex;flex-direction:column;gap:12px;padding:18px;background:var(--panel);min-width:0}
+.c-tarjeta h3{margin:0;font-family:var(--display);font-weight:400;font-size:1.4rem;line-height:1.15;overflow-wrap:anywhere}
+.c-tarjeta h3 a{color:var(--tinta);text-decoration:none}
+.c-tarjeta .barra{height:8px;flex:none}
+.c-tarjeta .c-pie{display:flex;flex-direction:column;gap:10px}
+.c-tarjeta .c-pie:empty{display:none}
+.c-tarjeta .cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.c-tarjeta .cifras p{margin:0;font-size:.8125rem;line-height:1.3;color:var(--gris)}
+.c-tarjeta .cifras b{display:block;font-size:1.0625rem}
+.c-tarjeta .c-izq b{color:var(--izq)}.c-tarjeta .c-cen b{color:var(--tinta)}.c-tarjeta .c-der b{color:var(--der)}
+.c-tarjeta .c-tit{margin:0;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--tinta) 14%,transparent);font-size:.9375rem;line-height:1.35}
+.c-tarjeta .c-tit b{color:var(--tinta)}
+.c-tarjeta .c-tit a{text-decoration:none}
+.c-tarjeta .ctx{margin:0;font-size:.8125rem;line-height:1.4;color:var(--gris)}
 .fila-enlace,.enlaces-fin a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 0;border-bottom:1px solid var(--linea);font-weight:600;color:var(--tinta);text-decoration:none}
 .enlaces-fin{display:flex;flex-direction:column;margin-top:28px;border-top:1px solid var(--linea)}
 .mas-lista ol{list-style:none;margin:0;padding:0}
 .mas-lista li{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px solid var(--linea)}
 .mas-lista li > a{font-weight:600;font-size:1.08rem;line-height:1.3;color:var(--tinta);text-decoration:none}
-.mas-lista li > a:hover,.c-fila h3 a:hover,.apertura h1 a:hover{text-decoration:underline;text-underline-offset:3px}
+.mas-lista li > a:hover,.c-tarjeta h3 a:hover,.c-tarjeta .c-tit a:hover,.apertura h1 a:hover{text-decoration:underline;text-underline-offset:3px}
 .mas-lista .m{font-size:var(--t-xs);color:var(--gris)}
 .mas-lista .m b{color:var(--aviso)}
 .leyenda-barra{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 8px;font-size:var(--t-xs);color:var(--gris)}
@@ -608,7 +614,12 @@ h2 .info{margin-left:6px;vertical-align:.25em}
   .apertura{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:44px;align-items:start}
   .apertura > *{grid-column:1}
   .apertura .asi-ap{grid-column:2;grid-row:1 / span 8}
-  .c-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+  .c-lista{gap:16px}
+  .c-lista.n2,.c-lista.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .c-lista.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* Las tarjetas de una misma fila comparten filas: título, barra y cifras quedan a la misma altura */
+  .c-tarjeta{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:12px;padding:22px}
+  .c-tarjeta .chip{justify-self:start}
 }
 
 /* 9/11 (auditoría): titulares nunca cortados; los puntos de estado siguen redondos */
@@ -926,14 +937,13 @@ function cuentaLados(h){
   return { izq: n.izq.size, cen: n.cen.size, der: n.der.size };
 }
 const TOTALES = () => totalesGuardados() || { izq: 13, cen: 11, der: 14 };
-const miniFoto = h => `<span class="mini-foto">${h.f ? `<img src="${esc(h.f)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="this.classList.add('ok')" onerror="this.remove()">` : ""}</span>`;
 const cifrasLados = h => { const n = cuentaLados(h), T = TOTALES(); return `${n.izq} de ${T.izq} · ${n.cen} de ${T.cen} · ${n.der} de ${T.der}`; };
-function aperturaHTML(h, esCiego){
+// Solo cuando no hay puntos ciegos vigentes: la noticia más contada, en grande
+function aperturaHTML(h){
   const n = cuentaLados(h), T = TOTALES();
-  const ctx = esCiego ? contextoCiego(CIEGO_CTX.get(h.id), h) : "";
   return `<section class="apertura" id="s-principal">
     ${h.f ? `<figure class="foto ap-foto"><img src="${esc(h.f)}" alt="" referrerpolicy="no-referrer" onload="this.classList.add('ok')" onerror="this.closest('figure').remove()"><figcaption>Foto: ${esc(h.fm)}</figcaption></figure>` : ""}
-    ${esCiego ? `<span class="chip">La ${h.ciego} apenas la cuenta</span>` : `<p class="ap-ante">Lo más contado ahora · ${h.tot} medios</p>`}
+    <p class="ap-ante">Lo más contado ahora · ${h.tot} medios</p>
     <h1><a href="${enlace(h)}">${esc(h.t)}</a></h1>
     <div class="cifras">
       <p class="c-izq"><b>${n.izq}</b> de ${T.izq} de izquierda</p>
@@ -941,14 +951,30 @@ function aperturaHTML(h, esCiego){
       <p class="c-der"><b>${n.der}</b> de ${T.der} de derecha</p>
     </div>
     ${fila38(h, T)}
-    ${ctx ? `<p class="ctx">${ctx}</p>` : ""}
     <div class="asi-ap"><h3>Así la titula cada lado</h3>${bloques(h, 1)}<a class="ver-todos" href="${enlace(h)}">Ver los ${h.tot} titulares →</a></div>
   </section>`;
 }
-const ciegoFila = h => {
-  const ctx = contextoCiego(CIEGO_CTX.get(h.id), h);
-  return `<article class="c-fila"><div><span class="chip">La ${h.ciego} apenas la cuenta</span><h3><a href="${enlace(h)}">${esc(h.t)}</a></h3>${barra(h)}<p class="m">${h.tot} medios · ${cifrasLados(h)} · empezó ${haceCuanto(inicio(h))}</p>${ctx ? `<p class="ctx">${ctx}</p>` : ""}</div>${miniFoto(h)}</article>`;
+// Un titular del lado que sí la cuenta, distinto del que ya hace de título
+function titularDelOtroLado(h){
+  const k = h.ciego === "izquierda" ? "der" : "izq", limpio = t => _norm(t).replace(/[^a-z0-9]+/g, " ").trim();
+  return recientes(h).find(a => lado(a.o) === k && limpio(a.t) !== limpio(h.t));
+}
+const ciegoTarjeta = h => {
+  const n = cuentaLados(h), T = TOTALES(), a = titularDelOtroLado(h), ctx = contextoCiego(CIEGO_CTX.get(h.id), h);
+  return `<article class="c-tarjeta"><span class="chip">La ${h.ciego} apenas la cuenta</span>
+    <h3><a href="${enlace(h)}">${esc(h.t)}</a></h3>${barra(h)}
+    <div class="cifras"><p class="c-izq"><b>${n.izq} de ${T.izq}</b>izquierda</p><p class="c-cen"><b>${n.cen} de ${T.cen}</b>centro</p><p class="c-der"><b>${n.der} de ${T.der}</b>derecha</p></div>
+    <div class="c-pie">${a ? `<p class="c-tit"><b>${esc(a.m)}:</b> <a href="${esc(a.u)}" data-m="${esc(a.m)}" target="_blank" rel="noopener">${esc(a.t)}</a></p>` : ""}${ctx ? `<p class="ctx">${ctx}</p>` : ""}</div></article>`;
 };
+// Hasta cuatro, alternando lados mientras haya de los dos; empieza el de más peso
+function elegirCiegos(ci, cd, max = 4){
+  const orden = (a, b) => pesoCiego(b) - pesoCiego(a) || new Date(b.act) - new Date(a.act);
+  let [x, y] = [[...ci].sort(orden), [...cd].sort(orden)];
+  if (!x.length || (y.length && orden(x[0], y[0]) > 0)) [x, y] = [y, x];
+  const r = [];
+  while (r.length < max && (x.length || y.length)) { if (x.length) r.push(x.shift()); if (y.length && r.length < max) r.push(y.shift()); }
+  return r;
+}
 const leyenda = `<p class="leyenda-barra"><span><i class="l-izq"></i>Izquierda</span><span><i class="l-cen"></i>Centro</span><span><i class="l-der"></i>Derecha</span><span class="que">qué parte de cada lado la publica</span></p>`;
 function temasGrandes(max){
   return [...ASUNTOS.values()].filter(a => a.historias >= 2 && (a.nuevas_48h > 0 || a.medios_48h >= 3))
@@ -958,27 +984,19 @@ function portadaNueva(c, H, ci, cd){
   const P = unaPorTema(H);
   P.forEach((h, i) => h.idx = i);
   const yaVistas = new Set();
-  // Puntos ciegos vigentes de España: abre el de más medios; después, alternando lados si hay de los dos
-  const porMedios = (a, b) => pesoCiego(b) - pesoCiego(a) || new Date(b.act) - new Date(a.act);
-  const todosC = [...ci, ...cd].sort(porMedios);
-  const ciegos = [];
-  if (todosC.length) {
-    ciegos.push(todosC[0]);
-    const I = ci.filter(h => h !== todosC[0]).sort(porMedios), D = cd.filter(h => h !== todosC[0]).sort(porMedios);
-    for (let i = 0; ciegos.length < 3 && (i < I.length || i < D.length); i++) { if (D[i]) ciegos.push(D[i]); if (I[i] && ciegos.length < 3) ciegos.push(I[i]); }
-  }
+  // Puntos ciegos vigentes de España: hasta cuatro iguales. Si hay menos, se enseñan los que haya
+  const ciegos = elegirCiegos(ci, cd);
   ciegos.forEach(h => yaVistas.add(h.id));
   if (ciegos.length) {
     const unLado = ciegos.every(h => h.ciego === "izquierda") && ciegos.length > 1;
     c.insertAdjacentHTML("beforeend", `<div class="cab-seccion" id="s-ciegos"><h2>Puntos ciegos de hoy</h2><p>Noticias políticas del último día y medio que casi solo publica un lado.${unLado ? ` Hoy las cuentan sobre todo medios de derecha, que publican casi el doble de titulares que los de izquierda. <a href="metodologia.html#ciegos">Cómo se calcula</a>` : ""}</p></div>`);
-    c.insertAdjacentHTML("beforeend", aperturaHTML(ciegos[0], true));
-    if (ciegos.length > 1) c.insertAdjacentHTML("beforeend", `<div class="c-lista">${ciegos.slice(1).map(ciegoFila).join("")}</div>`);
+    c.insertAdjacentHTML("beforeend", `<div class="c-lista n${ciegos.length}">${ciegos.map(ciegoTarjeta).join("")}</div>`);
     const nTodos = ci.length + cd.length;
     c.insertAdjacentHTML("beforeend", `<a class="fila-enlace" href="./?vista=ciegos">Todos los puntos ciegos${nTodos > ciegos.length ? ` (${nTodos})` : ""} y los de fuera de España <span aria-hidden="true">→</span></a>`);
   } else {
     // Sin puntos ciegos vigentes: abre lo más contado, también con un titular de cada lado a la vista
     const lead = P[0]; yaVistas.add(lead.id);
-    c.insertAdjacentHTML("beforeend", aperturaHTML(lead, false));
+    c.insertAdjacentHTML("beforeend", aperturaHTML(lead));
   }
   // Lo más contado hoy: cinco, de más a menos medios, con el titular entero
   const mas = P.filter(h => !yaVistas.has(h.id) && Date.now() - new Date(h.act) < 864e5).sort((a, b) => b.tot - a.tot).slice(0, 5);
